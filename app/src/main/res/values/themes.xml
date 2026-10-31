@@ -1,5 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- This is our new bridge theme -->
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <!-- 1. Force the OS background to be black instead of green -->
+        <item name="windowSplashScreenBackground">@color/black</item>
 
-    <style name="Theme.Maya" parent="android:Theme.Material.Light.NoActionBar" />
+        <!-- 2. Hide the default Android icon by making it transparent -->
+        <item name="windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+
+        <!-- 3. Hand control over to your normal Maya theme -->
+        <item name="postSplashScreenTheme">@style/Theme.Maya</item>
+    </style>
+
+    <style name="Theme.Maya" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/black</item>
+        <item name="android:statusBarColor">@color/black</item>
+        <item name="android:navigationBarColor">@color/black</item>
+    </style>
 </resources>
